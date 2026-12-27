@@ -8,3 +8,21 @@ body.room{position:fixed;left:0;right:0;top:var(--vt,0);height:var(--vh,100dvh);
 #cx{display:none;position:absolute;right:10px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:var(--face);place-items:center;padding:0}#cx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 #chat.open{height:50%;display:flex;flex-direction:column}#chat.open #cx{display:grid}#chat.open #ch{flex:none;padding-right:64px}#chat.open #cb{flex:1;min-height:0;display:flex;flex-direction:column}#chat.open #cl{flex:1;height:auto;min-height:0;border-top:1px solid var(--hair);padding-top:8px}#cq,#cf{flex:none}
 .kb #chat.open{height:62%}.kb #cq{display:none}.kb #cf{padding-top:8px}
+/* the game's half, made compact while chat is open */
+.big.game{gap:10px}.big.game .mid{gap:8px;padding-top:2px;justify-content:center}.big h2{font-size:25px}.big.game p{font-size:16px!important;line-height:1.35}
+.big .big{width:58px;margin:0}.big .big .av{width:58px;height:58px}.big .big::after{display:none}
+.big .twist{padding:9px 14px;border-radius:16px;font-size:15px}.big .twist b{font-size:18px}
+.big.net .clock{font-size:50px}.big .bar{margin:4px 0 6px}
+.big .b{min-height:48px;padding:9px 14px;font-size:17px;border-radius:16px}.big .inp{min-height:46px}.big .say{gap:8px}
+.big.game>.b{position:sticky;z-index:2;bottom:0;box-shadow:0 0 0 8px color-mix(in srgb,var(--s2) 80%,#0000)}.big.game>.line{display:none}
+.big .chit{height:190px;min-height:190px;margin:12px 0 2px;width:min(100%,280px)}.big .chit .in{padding:20px 14px 10px;gap:4px}.big .chit .in strong{font-size:32px}.big .chit .in strong.q{font-size:20px}.big .chit .in span{font-size:14px}
+.big .cl.panel{padding:4px 14px}.big .cl div{padding:6px 0}.big .v{min-height:52px;padding:6px 10px}.big .v .av{width:30px;height:30px}
+body.room:has(#chat.open) #sky .roof{opacity:0}
+.big.game>.b{position:static;box-shadow:none}
+.room #app.big.game:has(>.mid){overflow:hidden;padding-bottom:12px}.room #app.big.game>.mid{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:clip;justify-content:safe center;margin:0 -22px;padding:2px 22px 4px;overscroll-behavior:contain}
+.big.game>div:has(>.lnk:only-child){margin:-8px 0 -8px}.big.game .lnk{min-height:40px}
+[data-v=talk] .big.game h2{display:none}
+body.room:has(#chat.open) #sky :is(.sun,.moon){opacity:0!important}
+.kb .big.game>:not(.mid){display:none}
+.kb #app:has(input:focus)~#chat.open{height:56px}.kb #app:has(input:focus)~#chat.open #cb{display:none!important}
+#app.big::after{display:none}.room .game .mid>*{flex:none}
