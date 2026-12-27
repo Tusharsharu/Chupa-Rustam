@@ -1,0 +1,17 @@
+/* the one card that waits below the screen */
+#sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);transition:background .6s var(--out)}
+#deck{position:absolute;left:50%;top:0;width:240px;height:350px;margin-left:-120px;border-radius:26px;background:var(--card);color:var(--on);box-shadow:0 -14px 60px -10px var(--sh);transform:translateY(calc(100vh + 30px));transition:transform .9s var(--out),background .6s}
+#deck.drag{transition:background .6s}
+#deck>.sp{position:absolute;left:58px;top:92px;width:124px;transition:opacity .3s}[data-v=vote] #deck>.sp{opacity:0}
+.ix{position:absolute;left:20px;top:18px;display:grid;justify-items:center;gap:6px;font-size:34px;line-height:1;font-weight:600;text-decoration:none}.ix .sp{width:24px}
+.sp{display:block;fill:currentColor}
+#sky .bit{position:absolute;top:-40px;width:20px;height:28px;border-radius:4px;background:var(--fg);opacity:0}#sky .bit:nth-child(3n){background:none;box-shadow:inset 0 0 0 2.500px var(--fg)}
+[data-v=end] .bit{animation:fall 3.8s cubic-bezier(.3,.1,.7,1) var(--w) 1 both}@keyframes fall{0%{opacity:0}6%{opacity:.2}100%{opacity:.2;transform:translate(26px,112vh) rotate(260deg) rotateY(520deg)}}
+
+/* players are small cards; the chor's card is the one turned over */
+.av{position:relative;display:block;flex:none;width:34px;aspect-ratio:5/7;container-type:size;border-radius:16cqw;background:var(--card);color:var(--on);border-radius:18%/13%}
+.av i{position:absolute;left:0;right:0;top:12cqh;text-align:center;font:600 62cqw/1 var(--body);letter-spacing:-.04em}.av .sp{position:absolute;left:34cqw;bottom:13cqh;width:32cqw}
+.av.wx{background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 max(1.500px,3cqw) var(--fg);transform:rotate(180deg)}.av.wx::before{content:"";position:absolute;inset:0;border-radius:inherit;border:max(2px,4cqw) solid var(--fg)}.av.wx .sp{left:19cqw;bottom:28cqh;width:62cqw}
+.av.cut{background:none;box-shadow:none}.av.cut::before{display:none}.hf{position:absolute;inset:0;border-radius:18%/13%;background:var(--bg);border:5px solid var(--fg)}.av .hf .sp{left:calc(19cqw - 5px);bottom:calc(28cqh - 5px);width:62cqw;transform:rotate(180deg)}.hf{color:var(--fg)}.big:has(.cut){margin:16px 0 34px 14px}
+.hf.a{clip-path:polygon(0 0,100% 0,100% 41%,80% 48%,62% 42%,45% 53%,24% 46%,0 56%);animation:ripA .8s var(--spring) .45s both}.hf.z{clip-path:polygon(0 56%,24% 46%,45% 53%,62% 42%,80% 48%,100% 41%,100% 100%,0 100%);animation:ripZ .8s var(--spring) .45s both}
+@keyframes ripA{to{transform:translate(9%,-7%) rotate(9deg)}}@keyframes ripZ{to{transform:translate(-9%,7%) rotate(-8deg)}}
