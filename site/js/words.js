@@ -1,4 +1,5 @@
 /* ---------- words: [word, similar word] ---------- */
 const P={
 sadak:['Sadak mohalla',['Sadak|Gali','Gutter|Naala','Gaddha|Speed breaker','Kachra|Keechad','Auto|E-rickshaw','Thela|Dukaan','Paan ki dukaan|Chai ki tapri','Traffic jam|Lambi line','Hawaldar|Watchman','Bijli ka khamba|Ped','Truck|Tractor','Scooty|Cycle','Horn|Siren','Challan|Rishwat','Footpath|Zebra crossing','Naai ki dukaan|Beauty parlour','Sabzi mandi|Mela','Chauraha|Mod','Helmet|Topi','Puncture|Petrol khatam','Bhikhari|Baba ji','Handpump|Nal','Chhat|Balcony','Bus conductor|Auto wala','Kabadi wala|Doodh wala','Sulabh shauchalay|Khet','Load shedding|Fuse udna','Deewar pe peshab|Deewar pe poster']],
+body:['Body parts',['Naak|Kaan','Haath|Pair','Aankh|Palak','Daant|Jeebh','Baal|Daadhi','Moochh|Bhaunh','Pet|Peeth','Ghutna|Kohni','Ungli|Angutha','Naakhun|Edi','Gardan|Kandha','Gaal|Thodi','Honth|Masoode','Dil|Dimaag','Haddi|Khoon','Kamar|Pichwada','Matha|Khopdi','Nabhi|Bagal','Pasina|Aansu','Pimple|Til','Naak ka baal|Kaan ka mail','Hatheli|Talwa','Ganjapan|Safed baal','Tond|Double chin','Kidney|Phephda','Dimple|Jhurriyan']],
 };
