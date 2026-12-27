@@ -1,0 +1,15 @@
+/* the word card. --o: how far it is lifted, driven by the finger */
+.chit{--o:0;--x:0px;align-self:center;position:relative;width:min(80vw,300px);height:min(51vh,436px);min-height:280px;margin:auto 0;border:0;background:none;padding:0;color:var(--on);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;perspective:1200px;transform:translateX(var(--x)) rotate(calc(var(--x)/18px*1deg))}
+.chit .in,.flap{position:absolute;inset:0;border-radius:28px;background:var(--card)}
+.chit .in{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:24px 20px;box-shadow:0 34px 70px -20px var(--sh)}
+.chit .in>*{visibility:hidden}.chit.open .in>*{visibility:visible}
+.chit .in strong{font-weight:600;font-size:clamp(38px,12.500vw,52px);line-height:1.04;letter-spacing:-.055em;overflow-wrap:anywhere}.chit .in strong.q{font-size:26px;line-height:1.22;letter-spacing:-.035em}.chit .in span{font-size:16px;line-height:1.4;color:color-mix(in srgb,var(--on) 76%,var(--card))}.chit .in em{font-style:normal;font-weight:600;font-size:18px;letter-spacing:-.02em;background:var(--on);color:var(--card);border-radius:99px;padding:6px 15px;margin-top:6px}
+.flap{transform-origin:50% 0;transform:rotateX(calc(var(--o)*112deg));opacity:clamp(0,calc((1 - var(--o))*6),1);background:color-mix(in srgb,var(--lift) calc(var(--o)*130%),var(--card));box-shadow:0 14px 34px -10px var(--sh);display:grid;place-items:center;will-change:transform}
+.flap>.sp{width:138px;margin-bottom:10px}.flap .hint{position:absolute;bottom:24px;font-size:16px;color:color-mix(in srgb,var(--on) 80%,var(--card))}
+.flap .hint svg{display:block;margin:0 auto 3px;width:20px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:up 1.6s ease-in-out infinite}@keyframes up{50%{transform:translateY(-5px)}}
+.dots{display:flex;justify-content:center;gap:6px}.dots i{width:6px;height:6px;border-radius:6px;background:var(--hair);transition:background .4s,width .5s var(--out)}.dots i.on{background:var(--fg)}.dots i.on:not(:has(+.on)){width:22px}
+
+.twist{color:var(--dim)}.twist b{display:block;color:var(--fg);font-weight:600;font-size:22px;letter-spacing:-.035em}
+.big{width:min(42vw,164px,22vh);margin:0 0 6px}.big .av{width:100%;box-shadow:0 26px 50px -18px var(--sh);animation:hover 4s ease-in-out infinite alternate}.big .av:is(.wx,.cut){box-shadow:none;animation:none}@keyframes hover{from{transform:translateY(-4px) rotate(-1.500deg)}to{transform:translateY(5px) rotate(1.500deg)}}
+.line{display:flex;flex-wrap:wrap;gap:8px 4px;font-size:14px;line-height:1.2;text-align:center}
+.line div{width:56px;overflow:hidden;text-overflow:ellipsis;padding:8px 0 0;color:var(--dim)}.line .av{width:28px;margin:0 auto 6px;opacity:.28;transition:opacity .5s,transform .6s var(--spring)}.line :is(.done,.now){color:var(--fg)}.line :is(.done,.now) .av{opacity:1}.line .now{font-weight:600}.line .now .av{transform:translateY(-6px)}
