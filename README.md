@@ -14,3 +14,17 @@ Optional extras: twist cards, Joker, Jasoos and more than one chor.
 
 - **One phone**: pass it around and hold the chit to see your word.
 - **Online**: create a room and share the 4 letter code. Phones connect through [PeerJS](https://peerjs.com), so the host's phone must stay open.
+
+## Run locally
+
+```sh
+python3 -m http.server 8000 --directory site
+```
+
+Then open http://localhost:8000. There is no build step.
+
+## Code
+
+- `site/css`: styles
+- `site/js/words.js`: word packs, questions, twist cards and saza
+- `site/js`: game logic, screens, online rooms and chat
