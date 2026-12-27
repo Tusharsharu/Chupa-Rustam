@@ -12,8 +12,10 @@ Optional extras: twist cards, Joker, Jasoos and more than one chor.
 
 ## Ways to play
 
-- **One phone**: pass it around and hold the chit to see your word.
-- **Online**: create a room and share the 4 letter code. Phones connect through [PeerJS](https://peerjs.com), so the host's phone must stay open.
+- **One phone**: pass it around and pull the card up to see your word.
+- **Online**: create a room and share the 4 letter code. Phones connect through [PeerJS](https://peerjs.com), so the host's phone must stay open. Rooms have text chat and optional voice chat.
+
+The moon button on the home screen switches to dark mode.
 
 ## Install on a phone
 
