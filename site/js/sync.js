@@ -2,7 +2,7 @@
 const SEC=['role','main','odd','cat','clear','votes'];
 let lastP='';
 function pub(){
- const d={p:PID,n:myName.trim().slice(0,14),act:NET.act,chat:NET.out};
+ const d={p:PID,n:myName.trim().slice(0,14),act:NET.act,chat:NET.out},vo=NET.t.voice;if(vo){d.v=vo.id;d.m=vo.state}
  if(NET.host){const g=S.g&&{...S.g},x={};if(g)SEC.forEach(k=>{x[k]=g[k];delete g[k]});
   d.ep=NET.ep;d.H={v:S.v,players:S.players,mode:S.mode,pack:S.pack,imp:S.imp,joker:S.joker,jasoos:S.jasoos,twist:S.twist,time:S.time,score:S.score,kick:S.kick,g,x:g?enc(x):0}}
  while(d.chat.length&&new Blob([JSON.stringify(d)]).size>3800)d.chat=d.chat.slice(1);
@@ -24,6 +24,7 @@ function peers(list){
   else if(S.v!=='wait'&&!NET.gone){NET.gone=Date.now();const n=NET;setTimeout(()=>{if(NET===n&&n.gone)netDraw()},6200)}
  }
  cache();
+ if(NET.t.voice){NET.t.voice.sync(best);voiceDraw()}
  const inc=[];best.forEach((d,p)=>(Array.isArray(d.chat)?d.chat:[]).forEach(m=>{if(Array.isArray(m)&&m[0]>(NET.seen.get(p)||0))inc.push({p,s:m[0],t:String(m[1]).slice(0,120),n:String(d.n).slice(0,14)})}));
  if(inc.length){inc.sort((a,b)=>a.s-b.s).forEach(m=>{NET.seen.set(m.p,Math.max(m.s,NET.seen.get(m.p)||0));NET.log.push(m)});if(!NET.open)NET.un=(NET.un||0)+inc.length;FX.tap();chatDraw()}
  run();netDraw();pub();
