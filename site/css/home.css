@@ -1,0 +1,7 @@
+/* home */
+.home{padding:min(7vh,56px) 8px 0}.home .tl{font-size:19px;color:var(--dim);margin:20px 0 30px;max-width:24ch}
+.go{display:flex;align-items:center;gap:28px;margin-bottom:14px}.go .b{width:auto;padding-inline:38px}.go .lnk{font-size:18px}
+.home>.lnk{font-weight:400;color:var(--dim);text-decoration-thickness:1px}
+.home>.foot{position:fixed;left:0;right:0;bottom:14px;width:190px;margin:auto;color:var(--on);font-size:13px;line-height:1.4;z-index:1}
+.foot{text-align:center;font-size:14px;color:var(--dim)}
+@media(max-height:640px){h1{font-size:50px}.home{padding-top:4px}.home .tl{margin:12px 0 16px;font-size:17px}.game .mid{padding-top:0}.chit{min-height:240px}.chit .in,.flap{border-radius:22px}}@media(max-height:720px){.home>.foot{display:none}}
