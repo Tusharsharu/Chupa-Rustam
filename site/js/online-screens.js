@@ -29,8 +29,8 @@ function netDraw(){
   if(v===lastV)Object.keys(old).forEach(i=>{const e=document.getElementById(i);if(e)e.value=old[i]});
   if(fi&&v===lastV){const e=document.getElementById(fi);if(e){e.focus({preventScroll:true});try{e.setSelectionRange(ss,ss)}catch(x){}}}
   clearInterval(iv);if(v==='talk'&&g.end){tick();iv=setInterval(tick,250)}}
- $('#quit').style.visibility='visible';$('#lab').innerHTML=v==='lobby'?'Lobby':v==='wait'?'':steps();icon();$('#chat').hidden=v==='wait';
- if(v!==lastV){const was=lastV;lastV=v;reveal(v);scrollTo(0,0);clearTimeout(to);
+ document.body.classList.add('room');$('#quit').style.visibility='visible';$('#lab').innerHTML=v==='lobby'?'Lobby':v==='wait'?'':steps();icon();$('#chat').hidden=v==='wait';
+ if(v!==lastV){const was=lastV;lastV=v;reveal(v);scrollTo(0,0);app.scrollTop=0;clearTimeout(to);
   if(v==='talk')chatOpen(true);if(['vote','pass','guess','end'].includes(v))chatOpen(false);
   if(was==='guess'&&v==='clue')toast('Galat guess! Game chalu hai.');
   if(v==='fate'&&g.out)FX[g.role[g.out]==='chor'?'good':'bad']();if(v==='end'&&!NET.host)FX[g.win==='crew'?'good':'bad']();

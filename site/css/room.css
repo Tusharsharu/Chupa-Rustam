@@ -1,0 +1,10 @@
+/* online: game on top, chat below, each with its own space. Nothing overlaps */
+body.room{position:fixed;left:0;right:0;top:var(--vt,0);height:var(--vh,100dvh);display:flex;flex-direction:column;overflow:hidden}
+.room #top{flex:none;width:100%;margin:0 auto}
+.room #app.net,.room #app.net.big{flex:1;width:100%;min-height:0;margin:0 auto;padding:12px 22px 18px;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain}
+.room #app.game>*{flex:none}.room #app.game>.mid{flex:1 0 auto}
+.net .dock{bottom:-18px;margin-bottom:-18px}
+.room #chat{position:relative;inset:auto;flex:none;width:100%;margin:0 auto}
+#cx{display:none;position:absolute;right:10px;top:6px;width:44px;height:44px;border:0;border-radius:50%;background:var(--face);place-items:center;padding:0}#cx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#chat.open{height:50%;display:flex;flex-direction:column}#chat.open #cx{display:grid}#chat.open #ch{flex:none;padding-right:64px}#chat.open #cb{flex:1;min-height:0;display:flex;flex-direction:column}#chat.open #cl{flex:1;height:auto;min-height:0;border-top:1px solid var(--hair);padding-top:8px}#cq,#cf{flex:none}
+.kb #chat.open{height:62%}.kb #cq{display:none}.kb #cf{padding-top:8px}

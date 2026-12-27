@@ -46,7 +46,7 @@ const steps=()=>{const p=PH[S.v];return p?p[0]+(S.g.round>1?', round '+(+S.g.rou
 const reveal=k=>{shown=k};
 const icon=()=>{sky();$('#snd').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.5V14.5H8L13 19V5L8 9.5Z"/>${S.mute?'<path d="M17 9.5L22 14.5M22 9.5L17 14.5"/>':'<path d="M17 9Q19.5 12 17 15"/>'}</svg>`;$('#snd').setAttribute('aria-label',S.mute?'Sound chalu karo':'Sound band karo');};
 const tick=()=>{const g=S.g,k=$('#ck');if(!k)return;const s=Math.max(0,Math.ceil((g.end-Date.now())/1000));if(k.dataset.s===String(s))return;k.dataset.s=s;k.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');k.classList.toggle('hot',s<=10);$('#br').style.width=Math.min(100,s/g.tot*100)+'%';if(s<=10&&s>0)FX.tick();if(!s){clearInterval(iv);if(NET){if(NET.host)go('vote');return}if(!g.rang){g.rang=true;FX.bad();toast('Time khatam! Ab vote karo.')}}};
-function draw(keep){if(NET)return netDraw();$('#chat').hidden=true;clearInterval(iv);clearTimeout(to);const y=scrollY,ing=!['home','setup','net'].includes(S.v);
+function draw(keep){if(NET)return netDraw();document.body.classList.remove('room');$('#chat').hidden=true;clearInterval(iv);clearTimeout(to);const y=scrollY,ing=!['home','setup','net'].includes(S.v);
  if(!['home','setup','net'].includes(S.v)||shown.startsWith('home'))reveal(S.v+(S.v==='pass'?S.g.i:S.v==='vote'?S.g.vi:''));else shown=S.v;app.className=ing?'game':'';app.innerHTML=V[S.v]();
  $('#quit').style.visibility=S.v==='home'?'hidden':'visible';$('#lab').innerHTML=S.v==='setup'?'Game setup':S.v==='net'?'Online room':ing?steps():'';
  icon();
