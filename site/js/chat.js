@@ -1,6 +1,8 @@
 /* ---------- chat ---------- */
 const chatOpen=o=>{NET.open=o;if(o)NET.un=0;else if($('#chat').contains(document.activeElement))document.activeElement.blur();chatDraw()};
 $('#cx').onclick=()=>{chatOpen(false);$('#ch').focus({preventScroll:true})};$('#chat').addEventListener('keydown',e=>{if(e.key==='Escape')$('#cx').click()});
+/* keep both halves above the phone keyboard */
+if(window.visualViewport){const fit=()=>{const v=visualViewport;document.body.style.setProperty('--vh',v.height+'px');document.body.style.setProperty('--vt',v.offsetTop+'px');document.body.classList.toggle('kb',v.height<470);if(NET&&NET.open)$('#cl').scrollTop=1e6};visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);fit()}
 function chatDraw(){const c=$('#chat');c.classList.toggle('open',!!NET.open);$('#ch').setAttribute('aria-expanded',!!NET.open);app.classList.toggle('big',!!NET.open);NET.log=NET.log.slice(-150);
  const l=NET.log.at(-1);$('#cp').textContent=NET.open?'':l?`${l.n}: ${l.t}`:'Yahan baat karo';$('#cn').textContent=NET.un||'';
  $('#cl').innerHTML=NET.log.map(m=>`<p class="${m.p===PID?'me':''}"><b>${esc(m.p===PID?'Tum':m.n)}</b> ${esc(m.t)}</p>`).join('')||'<p>Pehla message tum bhejo.</p>';$('#cl').scrollTop=1e6}
