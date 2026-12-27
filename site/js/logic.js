@@ -1,6 +1,6 @@
 /* ---------- game logic ---------- */
 const customPairs=()=>(S.custom||'').split('\n').map(l=>l.split(/[,|]/).map(x=>x.trim().slice(0,60))).filter(a=>a.length>1&&a[0]&&a[1]&&a[0]!==a[1]);
-const pool=()=>S.mode==='sawaal'?Q.map(q=>[...q.split('|'),'Sawaal']):S.pack==='apna'?customPairs().map(a=>[a[0],a[1],'Apne words']):(S.pack==='mix'?Object.keys(P):[S.pack]).flatMap(k=>P[k][1].map(w=>[...w.split('|'),P[k][0]]));
+const pool=()=>{if(S.pack!=='apna'&&!P[S.pack])S.pack='mix';return S.mode==='sawaal'?Q.map(q=>[...q.split('|'),'Sawaal']):S.pack==='apna'?customPairs().map(a=>[a[0],a[1],'Apne words']):(S.pack==='mix'?Object.keys(P):[S.pack]).flatMap(k=>P[k][1].map(w=>[...w.split('|'),P[k][0]]))};
 function start(){
  let all=pool();if(NET&&!all.length){S.pack='mix';all=pool()}if(!all.length)return toast('Pehle apne words likho, har line mein do: word, milta julta word');
  let fresh=all.filter(p=>!S.used.includes(p[0]));if(!fresh.length){S.used=S.used.filter(u=>!all.some(p=>p[0]===u));fresh=all}
