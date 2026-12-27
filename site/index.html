@@ -1,25 +1,23 @@
 <!DOCTYPE html>
 <html lang="hi-Latn">
-<head>
+<head><script>try{if(localStorage.getItem("cr-mood")==="dark")document.documentElement.dataset.mood="dark"}catch(e){}</script>
 <meta charset="utf-8">
 <title>Chupa Rustam</title>
-<meta name="description" content="A party game in Hinglish for 3 to 12 players, on one shared phone or in an online room with a code, each on their own phone with live chat: everyone secretly opens a paper chit with the same word, except the chor (imposter). Players give clues, argue, vote and catch the thief. Soft evening rooftop look: a pastel sky that turns to night as the game moves on, kites as players and paper chits on a clothesline. Also known as imposter word game, undercover, spyfall style, odd one out.">
+<meta name="description" content="A party game in Hinglish for 3 to 12 players, on one shared phone or in an online room with a code, each on their own phone with live chat: everyone secretly opens a paper chit with the same word, except the chor (imposter). Players give clues, argue, vote and catch the thief. Plain space and one black playing card: the card holds your word, keeps the time, and comes up with the letter of whoever you vote for. Also known as imposter word game, undercover, spyfall style, odd one out.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Chupa Rustam">
-<meta name="theme-color" content="#b7cde2"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&family=Gloock&display=swap">
+<meta name="theme-color" content="#f3f3f5"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400..600&display=swap">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/sky.css">
-<link rel="stylesheet" href="css/components.css">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/room.css">
 </head>
 <body>
-<div id="top"><button id="quit" aria-label="Game se bahar"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><b id="lab"></b><button id="snd" aria-label="Sound"></button></div>
+<div id="top"><button id="quit" aria-label="Game se bahar"><svg viewBox="0 0 24 24"><path d="M15 4L7 12L15 20"/></svg></button><b id="lab"></b><button id="thm"></button><button id="snd" aria-label="Sound"></button></div>
 <main id="app"><h1>Chupa Rustam</h1></main>
-<section id="chat" hidden aria-label="Room chat"><button id="ch" aria-expanded="false"><b>Chat</b><span id="cp"></span><i id="cn"></i></button><button id="cx" aria-label="Chat band karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button><div id="cb"><div id="cl" role="log" tabindex="0"></div><div id="cq"></div><form id="cf"><input class="inp" id="ct" maxlength="120" autocomplete="off" placeholder="Message likho" aria-label="Message"><button>Bhejo</button></form></div></section>
+<div id="vo" aria-label="Kiska mic chalu hai"></div>
+<section id="chat" hidden aria-label="Room chat"><button id="ch" aria-expanded="false"><b>Chat</b><span id="cp"></span><i id="cn"></i></button><button id="mic" hidden></button><button id="cx" aria-label="Chat band karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button><div id="cb"><div id="cl" role="log" tabindex="0"></div><div id="cq"></div><form id="cf"><input class="inp" id="ct" maxlength="120" autocomplete="off" placeholder="Message likho" aria-label="Message"><button>Bhejo</button></form></div></section>
 <div id="toast" role="status"></div>
 <dialog id="dlg"><h3 id="dh"></h3><p id="dp"></p><button class="b" id="yes">Haan, bahar</button><button class="b alt" id="no">Nahi, khelte hain</button></dialog>
+<dialog id="how" aria-labelledby="hh"><h3 id="hh">Kaise khelte hain?</h3><ol><li><span><b>Parchi dekho</b>Sabko same word milta hai, bas chor ko alag.</span></li><li><span><b>Clue do</b>Apne word ka hint do, par word seedha mat bolo.</span></li><li><span><b>Behas karo</b>Kiska clue ajeeb tha? Use ghero.</span></li><li><span><b>Vote karo</b>Chor pakda gaya toh baaki sab jeete, bach gaya toh chor.</span></li></ol><form method="dialog"><button class="b">Samajh gaya</button></form></dialog>
 <script src="js/words.js"></script>
 <script src="js/helpers.js"></script>
 <script src="js/kites.js"></script>
