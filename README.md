@@ -15,6 +15,10 @@ Optional extras: twist cards, Joker, Jasoos and more than one chor.
 - **One phone**: pass it around and hold the chit to see your word.
 - **Online**: create a room and share the 4 letter code. Phones connect through [PeerJS](https://peerjs.com), so the host's phone must stay open.
 
+## Install on a phone
+
+Open the [live game](https://tusharsharu.github.io/Chupa-Rustam/) and choose **Add to Home Screen** in the browser menu.
+
 ## Run locally
 
 ```sh
